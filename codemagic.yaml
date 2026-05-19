@@ -1,0 +1,87 @@
+# Codemagic CI/CD 設定ファイル
+# https://codemagic.io でアカウント登録後、GitHubリポジトリと連携して使用
+# Windows PCでもMacのビルドサーバーを使ってApp Storeに提出できます
+
+workflows:
+  ios-app-store:
+    name: iOS App Store Build
+    max_build_duration: 60
+
+    environment:
+      # Codemagicの管理画面 → Environment Variables で設定
+      vars:
+        BUNDLE_ID: com.aimatching.app
+        APP_STORE_APPLE_ID: "YOUR_APP_APPLE_ID"  # App Store ConnectのアプリID
+        CAPACITOR_SERVER_URL: "https://your-app.vercel.app"  # ← デプロイURL
+      xcode: latest
+      node: 18.18.0
+
+      # App Store署名（Codemagicで自動管理）
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.aimatching.app
+
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: 'v*'
+
+    scripts:
+      # 1. 依存パッケージインストール
+      - name: Install dependencies
+        script: npm ci
+
+      # 2. Next.js ビルド（CapacitorはサーバーURLモードのため不要だが型チェック実行）
+      - name: Type check
+        script: npx tsc --noEmit
+
+      # 3. Capacitor iOS プロジェクト同期
+      - name: Capacitor sync
+        script: |
+          npm install -g @capacitor/cli
+          npx cap sync ios
+
+      # 4. アイコン・スプラッシュを iOS プロジェクトにコピー
+      - name: Copy assets
+        script: |
+          cp public/icons/ios-1024.png ios/App/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png || true
+
+      # 5. iOS ビルド
+      - name: Build iOS
+        script: |
+          xcode-project use-profiles
+          xcodebuild \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -archivePath build/App.xcarchive \
+            archive \
+            CODE_SIGN_STYLE=AUTOMATIC \
+            DEVELOPMENT_TEAM=$CM_TEAM_ID
+
+      # 6. IPA 書き出し
+      - name: Export IPA
+        script: |
+          xcode-project build-ipa \
+            --workspace ios/App/App.xcworkspace \
+            --config-path ios/ExportOptions.plist
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      # App Store Connect へ自動アップロード
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        submit_to_testflight: true          # TestFlightに自動配信
+        submit_to_app_store: false           # 本番提出は手動確認推奨（trueで自動）
+      email:
+        recipients:
+          - lotusbook8580@gmail.com
+        notify:
+          success: true
+          failure: true

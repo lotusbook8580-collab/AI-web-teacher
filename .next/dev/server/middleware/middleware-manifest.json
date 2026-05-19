@@ -1,0 +1,71 @@
+{
+  "sorted_middleware": [],
+  "middleware": {
+    "/": {
+      "files": [
+        "server/edge/chunks/node_modules_next_dist_07s6-vx._.js",
+        "server/edge/chunks/node_modules_@supabase_postgrest-js_dist_index_mjs_0k1nynl._.js",
+        "server/edge/chunks/node_modules_@supabase_auth-js_dist_module_08zxyu.._.js",
+        "server/edge/chunks/node_modules_0emzd43._.js",
+        "server/edge/chunks/[root-of-the-server]__07m-d01._.js",
+        "server/edge/chunks/turbopack-node_modules_next_dist_esm_build_templates_edge-wrapper_0hd.kyy.js"
+      ],
+      "name": "middleware",
+      "page": "/",
+      "entrypoint": "server/edge/chunks/turbopack-node_modules_next_dist_esm_build_templates_edge-wrapper_0hd.kyy.js",
+      "matchers": [
+        {
+          "regexp": "/:nextData(_next/data/[^/]{1,})?/admin/:path*{(\\\\.json)}?",
+          "originalSource": "/admin/:path*"
+        },
+        {
+          "regexp": "/:nextData(_next/data/[^/]{1,})?/mypage/:path*{(\\\\.json)}?",
+          "originalSource": "/mypage/:path*"
+        },
+        {
+          "regexp": "/:nextData(_next/data/[^/]{1,})?/bookings/:path*{(\\\\.json)}?",
+          "originalSource": "/bookings/:path*"
+        },
+        {
+          "regexp": "/:nextData(_next/data/[^/]{1,})?/messages/:path*{(\\\\.json)}?",
+          "originalSource": "/messages/:path*"
+        },
+        {
+          "regexp": "/:nextData(_next/data/[^/]{1,})?/settings/:path*{(\\\\.json)}?",
+          "originalSource": "/settings/:path*"
+        },
+        {
+          "regexp": "/:nextData(_next/data/[^/]{1,})?/teach/dashboard/:path*{(\\\\.json)}?",
+          "originalSource": "/teach/dashboard/:path*"
+        },
+        {
+          "regexp": "/:nextData(_next/data/[^/]{1,})?/teach/profile/:path*{(\\\\.json)}?",
+          "originalSource": "/teach/profile/:path*"
+        },
+        {
+          "regexp": "/:nextData(_next/data/[^/]{1,})?/teach/calendar/:path*{(\\\\.json)}?",
+          "originalSource": "/teach/calendar/:path*"
+        },
+        {
+          "regexp": "/:nextData(_next/data/[^/]{1,})?/teach/menu/:path*{(\\\\.json)}?",
+          "originalSource": "/teach/menu/:path*"
+        },
+        {
+          "regexp": "/:nextData(_next/data/[^/]{1,})?/((?!_next/static|_next/image|favicon.ico|icons|manifest|api).*){(\\\\.json)}?",
+          "originalSource": "/((?!_next/static|_next/image|favicon.ico|icons|manifest|api).*)"
+        }
+      ],
+      "wasm": [],
+      "assets": [],
+      "env": {
+        "__NEXT_BUILD_ID": "development",
+        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "irDtdm7lA+6IM4/DRz+ye5HZDy0BKihE58BjePvHJCk=",
+        "__NEXT_PREVIEW_MODE_ID": "a3397ebc0ddaea346cb8bba552134ab0",
+        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "502740495cc61e6d2ed0cc73bd7a1de5691c03049d2e1b5ba58f3153ed85185f",
+        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "bfa040f01e9ab03db6b0742c225af6d3b207d68d17781052118fd4d35284cc3e"
+      }
+    }
+  },
+  "instrumentation": null,
+  "functions": {}
+}

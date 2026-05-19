@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/hash8/OneDrive/%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97/AI%E3%83%9E%E3%83%83%E3%83%81%E3%83%B3%E3%82%B0/src/app/loading.tsx"],"sourcesContent":["export default function Loading() {\n  return (\n    <div className=\"min-h-screen flex items-center justify-center bg-slate-50\">\n      <div className=\"text-center\">\n        <div className=\"w-10 h-10 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4\" />\n        <p className=\"text-slate-400 text-sm\">読み込み中…</p>\n      </div>\n    </div>\n  );\n}\n"],"names":["Loading","className"],"mappings":";;;;;;AAAe,SAASA;IACtB,qBACE,8OAAC;QAAIC,WAAU;kBACb,cAAA,8OAAC;YAAIA,WAAU;;8BACb,8OAAC;oBAAIA,WAAU;;;;;;8BACf,8OAAC;oBAAEA,WAAU;8BAAyB;;;;;;;;;;;;;;;;;AAI9C"}}]
+}

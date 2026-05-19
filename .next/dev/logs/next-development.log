@@ -1,0 +1,7 @@
+{"timestamp":"00:00:05.074","source":"Server","level":"WARN","message":"⚠ The \"middleware\" file convention is deprecated. Please use \"proxy\" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy"}
+{"timestamp":"00:00:06.132","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:58.101","source":"Server","level":"LOG","message":"○ Compiling / ..."}
+{"timestamp":"00:01:10.226","source":"Browser","level":"INFO","message":"%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"}
+{"timestamp":"00:01:10.339","source":"Browser","level":"INFO","message":"%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"}
+{"timestamp":"00:04:44.928","source":"Server","level":"LOG","message":"✓ Compiled in 366ms"}
+{"timestamp":"00:04:54.428","source":"Server","level":"LOG","message":"✓ Compiled in 276ms"}
